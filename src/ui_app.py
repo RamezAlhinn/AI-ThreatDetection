@@ -415,24 +415,6 @@ def render_future_tab():
             for feature in features:
                 st.markdown(f"- {feature}")
             st.divider()
-    
-    # Job alignment
-    st.markdown("### 🎓 Siemens Role Alignment")
-    
-    alignment = {
-        "Evaluate AI Frameworks": "✅ Comparison methodology, abstraction layer",
-        "Build PoC AI Agents": "✅ Working threat detection agent",
-        "Monitor Output Quality": "✅ Metrics dashboard, evaluation workflow",
-        "AI + Security Education": "✅ Domain-specific implementation",
-        "Team Collaboration": "✅ Clean code, docs, extensibility"
-    }
-    
-    for req, demo in alignment.items():
-        col1, col2 = st.columns([1, 2])
-        with col1:
-            st.markdown(f"**{req}**")
-        with col2:
-            st.markdown(demo)
 
 def main():
     """Main app."""
@@ -440,7 +422,7 @@ def main():
     # Sidebar
     with st.sidebar:
         st.title("🛡️ AI Threat Agent")
-        st.caption("PoC for Siemens Interview")
+        st.caption("Proof of concept")
         
         st.divider()
         

@@ -6,7 +6,6 @@
 2. [Architecture Deep Dive](#architecture-deep-dive)
 3. [How LLM Communication Works](#how-llm-communication-works)
 4. [File Structure Explained](#file-structure-explained)
-5. [Demo Guide](#demo-guide)
 6. [Technical Implementation](#technical-implementation)
 7. [Extending the System](#extending-the-system)
 
@@ -340,7 +339,7 @@ except requests.exceptions.Timeout:
 2. Live Demo - Interactive threat detection
 3. Quality - Metrics dashboard
 4. Frameworks - Comparison methodology
-5. Future - Extensions & job alignment
+5. Future - Extensions
 ```
 
 ---
@@ -372,114 +371,6 @@ except requests.exceptions.Timeout:
 - Tests summary statistics
 
 **Run tests**: `make test` or `pytest tests/`
-
----
-
-## 🎯 Demo Guide
-
-### Preparation (2 minutes before demo)
-
-1. **Start the app**:
-   ```bash
-   cd AI-ThreatDetection
-   make run
-   # or: streamlit run src/ui_app.py
-   ```
-
-2. **Verify it opens** at `http://localhost:8501`
-
-3. **Check status** in sidebar: Should show "🎭 Mock Mode Active"
-
----
-
-### Demo Script (15 minutes)
-
-#### Tab 1: Overview (3 min)
-
-**What to say:**
-> "This is an AI-powered threat detection system I built for the Siemens interview. It demonstrates three core skills: evaluating AI frameworks, building PoC agents, and monitoring quality."
-
-**What to show:**
-- Point to the 3 capability cards
-- Briefly explain the architecture flow (Input → Processing → Output)
-- Mention mock mode ensures reliability
-
-#### Tab 2: Live Demo (5 min)
-
-**What to say:**
-> "Let me show you how it works in real-time. I'll analyze some security logs."
-
-**What to do:**
-1. Keep default selection (logs 1, 5, 8) or pick:
-   - One benign (e.g., "alice login success")
-   - One malicious (e.g., SQL injection or privilege escalation)
-
-2. Click "🔍 Analyze Logs"
-
-3. **Point out**:
-   - Summary metrics at top
-   - Color-coded results (green/yellow/red)
-   - Natural language explanations
-   - Actionable recommendations
-
-**What to say:**
-> "Notice it doesn't just say 'malicious'—it explains WHY and suggests what to do next. This is critical for analyst trust."
-
-#### Tab 3: Quality Monitoring (4 min)
-
-**What to say:**
-> "AI systems need continuous monitoring. This tab shows how we evaluate performance."
-
-**What to do:**
-1. Click "🔄 Run Evaluation"
-2. Wait 5-10 seconds for results
-
-**What to show:**
-- Overall accuracy metric
-- Per-class precision/recall table
-- Confusion matrix
-- Critical mistakes section
-
-**What to say:**
-> "We have 90%+ accuracy, but we pay special attention to false negatives—missed threats are critical in security. This dashboard helps us identify where to improve."
-
-#### Tab 4: Frameworks (2 min)
-
-**What to say:**
-> "I evaluated multiple approaches: free LLM APIs, self-hosted models, rule-based systems, and classical ML."
-
-**What to show:**
-- Comparison table
-
-**What to say:**
-> "I chose a free LLM API with mock mode fallback. This gives us natural language explanations, zero infrastructure, and demo reliability. In production, we could easily swap to a self-hosted model for privacy."
-
-#### Tab 5: Future Work (1 min)
-
-**What to say:**
-> "This PoC is intentionally minimal, but it's designed to scale. Here are four extension directions..."
-
-**What to show:**
-- Quickly mention multi-agent system, human-in-the-loop, monitoring, enterprise integration
-
-**What to say:**
-> "I'm excited to bring this approach to Siemens—starting small, iterating fast, and always prioritizing quality."
-
----
-
-### Handling Questions
-
-**Q: "Is this using a real LLM?"**
-> "It's in mock mode for demo reliability, but I've tested it with the Hugging Face API using Mistral-7B. You can switch modes with one environment variable."
-
-**Q: "How accurate is it?"**
-> "On our test set, 90%+ accuracy. The mock mode uses pattern matching tuned to common attack signatures. A real LLM would handle novel attacks better."
-
-**Q: "Could this work with sensitive data?"**
-> "Great question. The free API sends data externally, which is fine for this PoC with synthetic logs. For production, we'd use a self-hosted LLM or on-premises deployment. The architecture supports swapping backends easily."
-
-**Q: "How long did this take to build?"**
-> "About [X days] for the full PoC including UI, tests, and documentation. The modular design made it fast—each component is independent and testable."
 
 ---
 
@@ -755,12 +646,6 @@ class PredictionStore:
 3. **Visualization**: Add charts, graphs
 4. **Real-time mode**: Stream logs as they arrive
 
-### Interview Talking Points
-- "I prioritized demo reliability over using the fanciest tech"
-- "The abstraction layer means we can easily compare different LLMs"
-- "Quality monitoring is built in from day one, not added later"
-- "This architecture scales from PoC to production"
-
 ---
 
 ## 🔗 Resources
@@ -808,7 +693,3 @@ Edit `src/llm_client.py`, add to `malicious_patterns` or `suspicious_patterns`:
 ```python
 (r"your_regex_pattern", "Description of threat")
 ```
-
----
-
-**Built with ❤️ for the Siemens AI/Cybersecurity Working Student Interview**

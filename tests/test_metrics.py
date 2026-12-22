@@ -67,8 +67,8 @@ class TestQualityMetrics:
         
         metrics = self.metrics.compute_per_class_metrics(y_true, y_pred)
         
-        # Benign: 2 TP, 0 FP, 0 FN → Precision=1.0, Recall=1.0
-        assert metrics["benign"]["precision"] == 1.0
+        # Benign: 2 TP, 1 FP, 0 FN → Precision=2/3, Recall=1.0
+        assert abs(metrics["benign"]["precision"] - 2 / 3) < 1e-9
         assert metrics["benign"]["recall"] == 1.0
         
         # Malicious: 1 TP, 0 FP, 1 FN → Precision=1.0, Recall=0.5

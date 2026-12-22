@@ -6,4 +6,4 @@ with quality monitoring and framework evaluation capabilities.
 """
 
 __version__ = "0.1.0"
-__author__ = "Siemens Interview Candidate"
+__author__ = "Ramez Alhinn"
